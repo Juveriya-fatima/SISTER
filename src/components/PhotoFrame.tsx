@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
-import type { PhotoAsset } from '../data/sisters';
+import type { PhotoAsset } from '../data/siblings';
 
 interface PhotoFrameProps {
   photo: PhotoAsset;
@@ -14,19 +14,23 @@ export function PhotoFrame({
   photo,
   className = '',
   aspectClass,
-  fit = 'contain',
+  fit,
   priority = false,
 }: PhotoFrameProps) {
   const [hasError, setHasError] = useState(false);
 
   const defaultAspect =
-    photo.orientation === 'landscape-rotated' ? 'aspect-video' : 'aspect-[3/4]';
-  const appliedAspect = aspectClass ?? defaultAspect;
+    photo.orientation === 'landscape-rotated' ||
+    photo.orientation === 'landscape'
+      ? 'aspect-video'
+      : 'aspect-[9/16]';
+  const appliedAspect = aspectClass ?? photo.aspectClass ?? defaultAspect;
+  const appliedFit = fit ?? photo.fit ?? 'cover';
 
   if (hasError) {
     return (
       <div
-        className={`relative overflow-hidden rounded-2xl bg-[#f3ece2] border border-[#e3d8cb] flex flex-col items-center justify-center p-6 text-center ${appliedAspect} ${className}`}
+        className={`relative overflow-hidden rounded-2xl bg-[#f2eae0] border border-[#e3d8cb] flex flex-col items-center justify-center p-6 text-center ${appliedAspect} ${className}`}
       >
         <ImageOff className="w-6 h-6 text-[#8e7f84] mb-2" strokeWidth={1.5} />
         <p className="font-serif text-lg text-[#2c2426]">{photo.title}</p>
@@ -38,7 +42,7 @@ export function PhotoFrame({
   if (photo.rotate90) {
     return (
       <div
-        className={`relative overflow-hidden rounded-2xl bg-[#f5efe6] ${appliedAspect} ${className}`}
+        className={`relative overflow-hidden rounded-2xl bg-[#f4ede4] ${appliedAspect} ${className}`}
       >
         <img
           src={photo.src}
@@ -63,7 +67,7 @@ export function PhotoFrame({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl bg-[#f5efe6] ${appliedAspect} ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-[#f4ede4] ${appliedAspect} ${className}`}
     >
       <img
         src={photo.src}
@@ -72,7 +76,7 @@ export function PhotoFrame({
         loading={priority ? 'eager' : 'lazy'}
         onError={() => setHasError(true)}
         style={{
-          ...(fit === 'cover' && photo.objectPosition
+          ...(appliedFit === 'cover' && photo.objectPosition
             ? { objectPosition: photo.objectPosition }
             : {}),
           ...(photo.scale
@@ -83,7 +87,7 @@ export function PhotoFrame({
             : {}),
         }}
         className={`w-full h-full select-none ${
-          fit === 'cover' ? 'object-cover object-top' : 'object-contain'
+          appliedFit === 'cover' ? 'object-cover object-top' : 'object-contain'
         }`}
       />
     </div>

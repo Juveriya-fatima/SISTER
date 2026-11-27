@@ -3,31 +3,18 @@
 @theme {
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-urdu: "Noto Nastaliq Urdu", serif;
 
-  --color-cream: #faf6f0;
-  --color-cream-soft: #fdfbf7;
-  --color-cream-warm: #f3ece2;
+  --color-ivory: #faf7f2;
+  --color-ivory-soft: #fdfbf7;
+  --color-beige-soft: #f2eae0;
   --color-ink: #2c2426;
   --color-ink-muted: #65595d;
-
-  --color-rose-dusty: #c98f96;
-  --color-rose-soft: #f5e9ea;
-  --color-rose-deep: #7e444d;
-
-  --color-lavender-muted: #a99bbd;
-  --color-lavender-soft: #eeeaf5;
-  --color-lavender-deep: #534568;
-
-  --color-sage-green: #88a08e;
-  --color-sage-soft: #eaf0eb;
-  --color-sage-deep: #3d5644;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-cream);
+    background-color: var(--color-ivory);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -36,18 +23,13 @@
 
   body {
     margin: 0;
-    background-color: var(--color-cream);
+    background-color: var(--color-ivory);
     background-image:
-      radial-gradient(at 12% 8%, rgba(212, 165, 165, 0.14) 0px, transparent 50%),
-      radial-gradient(at 88% 15%, rgba(184, 172, 200, 0.16) 0px, transparent 48%),
-      radial-gradient(at 50% 85%, rgba(158, 179, 162, 0.14) 0px, transparent 55%);
+      radial-gradient(at 10% 8%, rgba(201, 143, 150, 0.14) 0px, transparent 50%),
+      radial-gradient(at 90% 14%, rgba(169, 155, 189, 0.16) 0px, transparent 48%),
+      radial-gradient(at 50% 86%, rgba(136, 160, 142, 0.14) 0px, transparent 55%);
     min-height: 100vh;
   }
-}
-
-.font-urdu {
-  font-family: var(--font-urdu);
-  line-height: 2.35;
 }
 
 @media (prefers-reduced-motion: reduce) {

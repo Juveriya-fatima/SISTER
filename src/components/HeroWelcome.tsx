@@ -1,26 +1,24 @@
 import { motion } from 'motion/react';
 import { ArrowDown, Images } from 'lucide-react';
-import { getGalleryPhotoById } from '../data/sisters';
+import { HERO_GROUP_PHOTO } from '../data/siblings';
 import { PhotoFrame } from './PhotoFrame';
 
 interface HeroWelcomeProps {
-  onExploreSisters: () => void;
+  onExploreSiblings: () => void;
   onExploreGallery: () => void;
 }
 
 export function HeroWelcome({
-  onExploreSisters,
+  onExploreSiblings,
   onExploreGallery,
 }: HeroWelcomeProps) {
-  const heroPhoto = getGalleryPhotoById('grand-gathering');
-
   return (
     <section
-      id="welcome"
+      id="our-family"
       className="relative pt-10 pb-16 sm:pt-14 sm:pb-24 px-5 sm:px-8"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Editorial Welcome Spread */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Editorial Title Spread */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -50,47 +48,46 @@ export function HeroWelcome({
           </svg>
 
           <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#7e444d] mb-3">
-            Digital Family Album
+            Our Family
           </p>
 
-          <h1 className="font-serif text-[clamp(2.5rem,4.4vw,3.9rem)] leading-[1.08] font-semibold tracking-tight text-[#2c2426] text-balance">
-            The Sisters&apos; Corner
+          <h1 className="font-serif text-[clamp(2.55rem,4.5vw,4rem)] leading-[1.07] font-semibold tracking-tight text-[#2c2426] text-balance">
+            The Siblings&apos; World
           </h1>
 
           <p className="font-serif italic text-xl sm:text-2xl text-[#534568] mt-4 leading-snug text-balance">
-            Three Souls. Three Personalities. One Beautiful Bond.
+            &ldquo;Four Hearts. One Beautiful Bond.&rdquo;
           </p>
 
           <div className="w-16 h-px bg-[#d9cdbf] my-6" />
 
           <p className="text-[15px] leading-relaxed text-[#65595d] max-w-md">
-            A warm keepsake celebrating Juveriya Fatima, Fariya Begum, and
-            Ayesha Begum — their personalities, dreams, and cherished moments
-            together.
+            A digital family album celebrating three sisters and one brother —
+            Juveriya Fatima, Fariya Begum, Rahmath, and Ayesha.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <button
               type="button"
-              onClick={onExploreSisters}
+              onClick={onExploreSiblings}
               className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-medium text-[#fdfbf7] bg-[#7e444d] rounded-xl hover:bg-[#6a363f] transition-colors shadow-sm cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e444d]"
             >
-              <span>Meet the Sisters</span>
+              <span>Meet the Siblings</span>
               <ArrowDown className="w-4 h-4" strokeWidth={1.8} />
             </button>
 
             <button
               type="button"
               onClick={onExploreGallery}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#2c2426] bg-[#fdfbf7] border border-[#ddd1c3] rounded-xl hover:bg-[#f3ece2] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e444d]"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#2c2426] bg-[#fdfbf7] border border-[#ddd1c3] rounded-xl hover:bg-[#f2eae0] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e444d]"
             >
               <Images className="w-4 h-4 text-[#7e444d]" strokeWidth={1.7} />
-              <span>Sisters Gallery</span>
+              <span>Siblings Gallery</span>
             </button>
           </div>
         </motion.div>
 
-        {/* Right Featured Shared Memory Photograph */}
+        {/* Right Hero Group Photograph Featuring All Four Siblings */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -99,16 +96,17 @@ export function HeroWelcome({
         >
           <figure className="bg-[#fdfbf7] p-3 sm:p-4 rounded-3xl border border-[#e5dacb] shadow-[0_18px_45px_-22px_rgba(44,36,38,0.18)]">
             <PhotoFrame
-              photo={heroPhoto}
+              photo={HERO_GROUP_PHOTO}
               aspectClass="aspect-video"
+              fit="cover"
               priority
               className="rounded-2xl"
             />
             <figcaption className="pt-3.5 pb-1 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#65595d]">
               <span className="font-serif italic text-base text-[#2c2426]">
-                {heroPhoto.title}
+                {HERO_GROUP_PHOTO.title}
               </span>
-              <span>{heroPhoto.subtitle}</span>
+              <span>{HERO_GROUP_PHOTO.subtitle}</span>
             </figcaption>
           </figure>
         </motion.div>
