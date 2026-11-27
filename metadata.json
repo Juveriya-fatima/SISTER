@@ -1,0 +1,6 @@
+{
+  "name": "The Sisters' Corner",
+  "description": "Three Souls. Three Personalities. One Beautiful Bond. A digital family scrapbook celebrating Juveriya Fatima, Fariya Begum, and Ayesha Begum.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
